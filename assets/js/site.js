@@ -48,23 +48,6 @@
   window.orvyanTrack = track;
 })();
 
-/* ---- theme toggle: remembers the choice, follows the phone until then ---- */
-(function(){
-  var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem('orvyan-theme'); } catch(e){}
-  if (saved) root.setAttribute('data-theme', saved);
-  var btn = document.getElementById('themeBtn');
-  if (!btn) return;
-  btn.addEventListener('click', function(){
-    var cur = root.getAttribute('data-theme');
-    if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    var next = cur === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('orvyan-theme', next); } catch(e){}
-  });
-})();
-
 /* ---- nav dropdowns: click on mobile, hover on desktop ---- */
 (function(){
   var items = document.querySelectorAll('.nav-item.has-menu');
