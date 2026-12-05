@@ -452,3 +452,26 @@ table.cmp tbody tr:hover{background:var(--bg-2)}
   html,body{background:#fbfaf7!important;color:#0c2340!important}
   .site-head{background:rgba(251,250,247,.92)!important}
 }
+
+/* three-column steps that actually collapse on a phone */
+.steps.steps-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.steps.steps-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.steps.steps-3{grid-template-columns:1fr}}
+
+/* long words, tables and quotes must never push the page sideways */
+.prose,.answer,.svc-panel,.ind-panel{overflow-wrap:anywhere}
+.prose table,.answer table{display:block;overflow-x:auto;max-width:100%}
+.prose img,.answer img{max-width:100%;height:auto}
+@media (max-width:640px){
+  .prose,.answer{padding-left:14px;padding-right:14px}
+  .tbl{min-width:520px}
+}
+
+/* article layout: single column on phones and tablets */
+@media (max-width:900px){
+  .layout{display:block!important;grid-template-columns:1fr!important}
+  .layout .side{margin-top:24px;position:static!important}
+  .layout .prose{max-width:100%!important;min-width:0}
+  .layout .answer{max-width:100%}
+}
+.layout .prose,.layout .side{min-width:0}
