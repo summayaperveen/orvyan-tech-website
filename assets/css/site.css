@@ -250,8 +250,8 @@ a.card{text-decoration:none;display:block;color:inherit}
 .form input,.form textarea,.form select{border:1px solid var(--line-2);background:#fff;border-radius:12px;padding:13px 14px;font:inherit;color:var(--ink);width:100%}
 .form textarea{min-height:130px;resize:vertical}
 .form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
-.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:640px){.form .row2{grid-template-columns:1fr}}
+.form .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.form .row2{grid-template-columns:minmax(0,1fr)}}
 .hp{position:absolute;left:-9999px;opacity:0;height:0}
 .form-note{font-size:.84rem;color:var(--muted)}
 
@@ -462,3 +462,7 @@ table.cmp tbody tr:hover{background:var(--bg-2)}
 .list+.cta,.list+.hero-actions,.list+a.cta{margin-top:22px}
 .ind-panel .list,.svc-panel .list{margin-bottom:6px}
 html{overflow-x:clip}
+
+/* contact page: form on the left, details on the right, stacked on tablets and phones */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:start}
+@media (max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
