@@ -14,9 +14,11 @@
 
   var btn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
   if (btn && nav) {
-    var close = function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    var close = function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); };
+    document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) close(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) close(); });
     btn.addEventListener('click', function () {
-      var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
     });
     nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
@@ -30,6 +32,7 @@
       es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(function (e) { io.observe(e); });
+    setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 4000);
   }
 
   /* analytics events (GA4 is loaded in <head>); safe if blocked */
@@ -44,7 +47,13 @@
     else if (a.classList.contains('cta') && h.indexOf('contact') > -1) track('consultation_click', { page: location.pathname });
   });
   var f = document.getElementById('contactForm');
-  if (f) f.addEventListener('submit', function () { track('generate_lead', { form: 'contact' }); });
+  if (f) f.addEventListener('submit', function (e) {
+    var b = f.querySelector('button[type=submit], .cta');
+    if (f.dataset.sent) { e.preventDefault(); return; }      // ignore double clicks
+    f.dataset.sent = '1';
+    if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = 'Sending...'; }
+    track('generate_lead', { form: 'contact' });
+  });
   window.orvyanTrack = track;
 })();
 
@@ -57,8 +66,8 @@
       if (window.innerWidth > 960) return;      // desktop follows the link
       ev.preventDefault();
       var open = item.classList.contains('open');
-      items.forEach(function(i){ i.classList.remove('open'); });
-      if (!open) item.classList.add('open');
+      items.forEach(function(i){ i.classList.remove('open'); i.querySelector(':scope > a').setAttribute('aria-expanded','false'); });
+      if (!open) { item.classList.add('open'); link.setAttribute('aria-expanded','true'); }
     });
   });
   document.addEventListener('click', function(ev){

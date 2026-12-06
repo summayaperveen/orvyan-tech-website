@@ -57,10 +57,10 @@
 </div></section>
 <section class="tight"><div class="wrap contact-grid" id="cgrid">
 <form class="form card" id="contactForm" action="https://formtorch.com/f/t2vo9j93fa" method="post">
-  <div class="row2"><label>Your name<input name="name" type="text" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
-  <div class="row2"><label>Business name<input name="company" type="text" autocomplete="organization"></label>
+  <div class="row2"><label>Your name<input name="name" type="text" maxlength="100" autocomplete="name" required></label><label>Email<input name="email" type="email" maxlength="254" autocomplete="email" required></label></div>
+  <div class="row2"><label>Business name<input name="company" type="text" maxlength="120" autocomplete="organization"></label>
   <label>What do you need?<select name="interest"><option>AI voice agent</option><option>AI receptionist</option><option>WhatsApp agent</option><option>Workflow automation</option><option>Not sure yet</option></select></label></div>
-  <label>What would you like to automate?<textarea name="message" required placeholder="A sentence or two is enough."></textarea></label>
+  <label>What would you like to automate?<textarea name="message" maxlength="2000" required placeholder="A sentence or two is enough."></textarea></label>
   <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="source" value="orvyantech.com">
   <button class="cta" type="submit" style="justify-content:center">Send request <svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
