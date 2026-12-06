@@ -52,7 +52,7 @@ def run():
             if href.startswith("/assets/") or href.lstrip("/") in static: continue
             if href not in routes and href.rstrip("/") not in routes:
                 errs.append(f"{page}: broken link {href}")
-        for src in re.findall(r'(?:src|href)="(/assets/[^"]+)"', t):
+        for src in re.findall(r'(?:src|href)="(/assets/[^"?]+)(?:\?[^"]*)?"', t):
             if src.lstrip("/") not in static: errs.append(f"{page}: missing asset {src}")
         # duplicate ids break anchors, labels and screen readers
         ids = re.findall(r'\sid="([^"]+)"', t)
