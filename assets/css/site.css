@@ -493,3 +493,18 @@ p,li{text-wrap:pretty}
 /* Book-a-consultation button lives inside the mobile menu (the header one is hidden on small screens) */
 .nav .nav-cta{display:none}
 @media (max-width:900px){.nav .nav-cta{display:inline-flex;justify-content:center;margin-top:10px;color:#fff;background:var(--ink)}.nav .nav-cta:hover{background:#10304f;color:#fff}}
+
+/* stats: keep the big numbers on one line on phones */
+@media(max-width:760px){.stat-cell{padding:20px 10px}.stat-cell b{font-size:clamp(1.25rem,6vw,1.6rem);white-space:nowrap}}
+
+/* process steps: what the client gets from each step */
+.step .gets{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--muted)}
+.step .gets b{color:var(--ink)}
+/* closing call-to-action: what the visitor gets */
+.cta-gets{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px;font-size:.92rem;color:rgba(255,255,255,.88)}
+.cta-gets li{display:flex;gap:8px;align-items:flex-start}
+.cta-gets li::before{content:"\2713";color:#7fe0d6;font-weight:800}
+
+/* footer: the dark button must have light text */
+.site-foot .cta:not(.ghost){color:#fff}
+.site-foot .cta:not(.ghost):hover{color:#fff}
