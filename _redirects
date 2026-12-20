@@ -8,6 +8,7 @@
 /README.md             /404.html  404!
 
 # Old .html addresses -> one clean address (301)
+/about.html                             /about                             301!
 /blog.html                              /blog                              301!
 /blog/ai-automation-for-small-business.html /blog/ai-automation-for-small-business 301!
 /blog/what-is-an-ai-voice-agent.html    /blog/what-is-an-ai-voice-agent    301!
@@ -25,6 +26,7 @@
 /industries/real-estate.html            /industries/real-estate            301!
 /industries/saas-technology.html        /industries/saas-technology        301!
 /portfolio.html                         /portfolio                         301!
+/pricing.html                           /pricing                           301!
 /privacy-policy.html                    /privacy-policy                    301!
 /services.html                          /services                          301!
 /services/ai-receptionist.html          /services/ai-receptionist          301!
@@ -39,11 +41,6 @@
 /use-cases/lead-response.html           /use-cases/lead-response           301!
 /use-cases/maintenance-triage.html      /use-cases/maintenance-triage      301!
 /use-cases/missed-calls.html            /use-cases/missed-calls            301!
-
-# Retired pages
-/pricing                /contact   301
-/pricing/               /contact   301
-/pricing.html           /contact   301
 
 # One canonical host
 https://orvyantech.com/*  https://www.orvyantech.com/:splat  301!
