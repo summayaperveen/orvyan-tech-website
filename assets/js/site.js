@@ -135,6 +135,17 @@
       if (!open) { item.classList.add('open'); link.setAttribute('aria-expanded','true'); }
     });
   });
+  document.querySelectorAll('.nav-menu a').forEach(function(link){
+    link.addEventListener('click', function(){
+      items.forEach(function(i){
+        i.classList.remove('open');
+        var l = i.querySelector(':scope > a');
+        if (l) l.setAttribute('aria-expanded','false');
+      });
+      var nav = document.getElementById('nav');
+      if (nav) nav.classList.remove('open');
+    });
+  });
   document.addEventListener('click', function(ev){
     if (!ev.target.closest('.nav-item.has-menu')) {
       items.forEach(function(i){
